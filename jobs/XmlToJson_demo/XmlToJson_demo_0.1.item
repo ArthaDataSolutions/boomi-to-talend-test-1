@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<talendfile:ProcessType xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMapper="http://www.talend.org/mapper" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" xmi:version="2.0" defaultContext="Default" jobType="Standard">
+  <context name="Default" confirmationNeeded="false" hide="false">
+    <contextParameter name="SFTP_HOST" value=""/>
+    <contextParameter name="SFTP_PORT" value=""/>
+    <contextParameter name="SFTP_USER" value=""/>
+    <contextParameter name="SFTP_PRIVATE_KEY" value=""/>
+    <contextParameter name="SFTP_REMOTE_DIR" value=""/>
+    <contextParameter name="STOREFRONT_BASE_URL" value=""/>
+    <contextParameter name="STOREFRONT_OAUTH_CLIENT_ID" value=""/>
+    <contextParameter name="STOREFRONT_OAUTH_CLIENT_SECRET" value=""/>
+    <contextParameter name="STOREFRONT_OAUTH_TOKEN_URL" value=""/>
+    <contextParameter name="CRM_OAUTH_TOKEN_URL" value=""/>
+    <contextParameter name="CRM_CLIENT_ID" value=""/>
+    <contextParameter name="CRM_CLIENT_SECRET" value=""/>
+    <contextParameter name="CRM_OAUTH_SCOPE" value=""/>
+    <contextParameter name="CRM_API_BASE_URL" value=""/>
+    <contextParameter name="DW_POSTGRES_HOST" value=""/>
+    <contextParameter name="DW_POSTGRES_PORT" value=""/>
+    <contextParameter name="DW_POSTGRES_DB" value=""/>
+    <contextParameter name="DW_POSTGRES_USER" value=""/>
+    <contextParameter name="DW_POSTGRES_PASSWORD" value=""/>
+    <contextParameter name="CRM_LAST_RUN_DEFAULT_ISO" value=""/>
+    <contextParameter name="ERP_BASE_URL" value=""/>
+    <contextParameter name="ERP_BASIC_USER" value=""/>
+    <contextParameter name="ERP_BASIC_PASSWORD" value=""/>
+    <contextParameter name="WS_LISTENER_BASE_PATH" value=""/>
+    <contextParameter name="OPS_ALERT_EMAIL" value=""/>
+  </context>
+  <parameters>
+    <elementParameter field="CLOSED_LIST" name="LOG4J_RUN_LEVEL" value="Info" show="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_X" value="0" show="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_Y" value="0" show="false"/>
+  </parameters>
+  <node componentName="tExtractXMLField" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="120" posY="200">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tExtractXMLField_1" show="false"/>
+    <elementParameter field="TEXT" name="LABEL" value="Parse XML string to element tree" show="true"/>
+    <elementParameter field="TEXT" name="XMLFIELD" value="xmlPayload" show="true"/>
+    <elementParameter field="TEXT" name="LOOP_QUERY" value="&quot;/Shipments/Shipment&quot;" show="true"/>
+    <elementParameter field="TEXT" name="MAPPING" value="ShipmentId=&quot;ShipmentId&quot;;OrderId=&quot;OrderId&quot;;CarrierCode=&quot;CarrierCode&quot;;TrackingNumber=&quot;TrackingNumber&quot;" show="true"/>
+    <elementParameter field="TEXT" name="DIE_ON_ERROR" value="true" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'Parse XML string to element tree'  type=dataProcess&#10;TODO: Review and complete component configuration.&#10;" show="false"/>
+    <metadata connector="FLOW" label="metadata" name="tExtractXMLField_1">
+      <column name="data" type="id_String" length="255" nullable="true" key="false" comment="TODO: define schema" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMap" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="360" posY="200">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMap_1" show="false"/>
+    <elementParameter field="TEXT" name="LABEL" value="Convert each Shipment element to JSON object" show="true"/>
+    <elementParameter field="TEXT" name="MAPPING" value="shipmentId=ShipmentId;orderId=OrderId;carrierCode=CarrierCode;trackingNumber=TrackingNumber" show="true"/>
+    <elementParameter field="TEXT" name="DIE_ON_ERROR" value="true" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'Convert each Shipment element to JSON object'  type=map&#10;TODO: Review and complete component configuration.&#10;" show="false"/>
+    <metadata connector="FLOW" label="metadata" name="tMap_1">
+      <column name="data" type="id_String" length="255" nullable="true" key="false" comment="TODO: define schema" usefulColumn="true"/>
+    </metadata>
+    <nodeData xsi:type="TalendMapper:MapperData">
+      <uiProperties shellMaximized="true"/>
+      <varTables sizeState="INTERMEDIATE" name="Var" minimized="true"/>
+      <outputTables sizeState="INTERMEDIATE" name="output">
+        <mapperTableEntries name="data" expression="row1.data " type="id_String" nullable="true"/>
+      </outputTables>
+      <inputTables sizeState="INTERMEDIATE" name="row1" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+        <mapperTableEntries name="data" type="id_String" nullable="true"/>
+      </inputTables>
+    </nodeData>
+  </node>
+  <node componentName="tLogRow" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="600" posY="200">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tLogRow_1" show="false"/>
+    <elementParameter field="TEXT" name="LABEL" value="Print JSON array to stdout" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="MODE" value="BASIC_MODE" show="true"/>
+    <elementParameter field="TEXT" name="FIELDSEPARATOR" value="&quot;&quot;" show="true"/>
+    <elementParameter field="TEXT" name="PRINT_HEADER" value="false" show="true"/>
+    <elementParameter field="TEXT" name="PRINT_UNIQUE" value="false" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'Print JSON array to stdout'  type=stop&#10;TODO: Review and complete component configuration.&#10;" show="false"/>
+    <metadata connector="FLOW" label="metadata" name="tLogRow_1">
+      <column name="data" type="id_String" length="255" nullable="true" key="false" comment="TODO: define schema" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <connection connectorName="FLOW" label="row1" lineStyle="0" metaname="tExtractXMLField_1" offsetLabelX="0" offsetLabelY="0" source="tExtractXMLField_1" target="tMap_1">
+    <elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="row1" show="false"/>
+  </connection>
+  <connection connectorName="FLOW" label="row2" lineStyle="0" metaname="tMap_1" offsetLabelX="0" offsetLabelY="0" source="tMap_1" target="tLogRow_1">
+    <elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="row2" show="false"/>
+  </connection>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tExtractXMLField_1" show="false"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="0;93;185" show="false"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="0;93;185" show="true"/>
+  </subjob>
+</talendfile:ProcessType>
